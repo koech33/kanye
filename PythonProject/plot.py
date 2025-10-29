@@ -1,5 +1,6 @@
 import streamlit as st
 import time
+import os
 
 # --- Page Style ---
 st.markdown("""
@@ -102,6 +103,22 @@ if name:
             if st.session_state.show_surprise:
                 st.success("Ta-da!!")
                 st.video("vidvid.mp4", width=500)
+                
+            
+                
+                # Get the directory where the script is running
+                current_dir = os.path.dirname(os.path.abspath(__file__))
+                video_path = os.path.join(current_dir, "vidvid.mp4")
+                
+                # Debug print (optional)
+                st.write(f"Looking for video at: {video_path}")
+                
+                # Load the video safely
+                if os.path.exists(video_path):
+                    st.video(video_path, width=500)
+                else:
+                    st.error("⚠️ Video file not found! Make sure vidvid.mp4 is in the same folder.")
+
                 st.balloons()
                 st.markdown("""
                 <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5a8z2vyIDKMh5qcRG6w9wu?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
@@ -131,5 +148,6 @@ if name:
     else:
         st.error("🚫 Access Denied! This app is not for you 💅")
         st.stop()
+
 
 
